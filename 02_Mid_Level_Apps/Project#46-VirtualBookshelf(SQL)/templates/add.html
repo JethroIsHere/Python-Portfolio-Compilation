@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Book</title>
+  </head>
+  <body>
+    <form action="{{ url_for('add') }}" method="POST">
+      {{ forms.hidden_tag() }}
+
+      <label>{{ forms.title.label }}</label>
+      {{ forms.title() }}
+
+      <label>{{ forms.author.label }}</label>
+      {{ forms.author() }}
+
+      <label>{{ forms.rating.label }}</label>
+      {{ forms.rating }}
+
+      {{ forms.add_book() }}
+    </form>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Select Movie{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="heading">Select a Movie</h1>
+
+    {% if results %}
+        {% for movie in results %}
+            <p>
+                <form method="POST" action="{{ url_for('select_movie') }}">
+                    <input type="hidden" name="movie_id" value="{{ movie.get('id') }}">
+                    <button type="submit" class="btn btn-link">
+                        {{ movie.get('title') }} – {{ movie.get('release_date', 'Unknown') }}
+                    </button>
+                </form>
+            </p>
+        {% endfor %}
+    {% else %}
+        <p>No results found.</p>
+    {% endif %}
+</div>
+{% endblock %}
